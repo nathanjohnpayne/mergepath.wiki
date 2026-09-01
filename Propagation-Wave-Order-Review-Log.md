@@ -27,7 +27,9 @@ The order is a **soft heuristic** — only shift it on a real, defensible signal
 
 ## Review entries (newest first)
 
-### 2026-09 (September) — Order holds — table rationales materially re-based (doc PR #1171)
+### 2026-09 (September) — Order holds — table rationales materially re-based (doc PR #1171, merged)
+
+> Canonical doc updated by [#1171](https://github.com/nathanjohnpayne/mergepath/pull/1171), merged 2026-09-01 as `d4326bd`. Five review rounds; the findings and their dispositions are on the PR. One kernel deferred to [#1172](https://github.com/nathanjohnpayne/mergepath/issues/1172).
 
 Re-measured every risk signal across all **8** consumers. **No repo changes position.** The evidence beneath the table did change: one ranking axis is now exhausted, the wave-0 row is re-based onto different signals, and three statements in the canonical doc are falsified by measurement — so this is recorded as a material change and carries a doc PR ([#1171](https://github.com/nathanjohnpayne/mergepath/pull/1171)) rather than a `no change` entry.
 
