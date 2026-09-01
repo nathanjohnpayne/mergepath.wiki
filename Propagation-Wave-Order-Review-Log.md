@@ -15,15 +15,48 @@ The order is a **soft heuristic** — only shift it on a real, defensible signal
 
 | Wave | Pair |
 |---|---|
-| 0 (newly enrolled) | `gaycruisebingo` (single) |
-| 1 (riskiest) | `overridebroadway` + `nathanpaynedotcom` |
+| 0 (riskiest — re-based 2026-09-01) | `fiveacross` (single) |
+| 1 (riskiest of the steady state) | `overridebroadway` + `nathanpaynedotcom` |
 | 2 | `matchline` + `tadlockpsychiatry` |
 | 3 | `device-source-of-truth` + `friends-and-family-billing` |
-| 4 (safest) | `device-platform-reporting` + `swipewatch` |
+| 4 (safest) | `swipewatch` (single) |
+
+*Snapshot corrected 2026-09-01 (this page only, no order change): it had carried the pre-rename `gaycruisebingo` slug (renamed to `fiveacross` on 2026-08-27) and still listed `device-platform-reporting` in wave 4, though that repo was archived and dropped as a consumer on 2026-08-26. The canonical doc was already correct on both; the stale copy was here.*
 
 ---
 
 ## Review entries (newest first)
+
+### 2026-09 (September) — Order holds — table rationales materially re-based (doc PR #1171)
+
+Re-measured every risk signal across all **8** consumers. **No repo changes position.** The evidence beneath the table did change: one ranking axis is now exhausted, the wave-0 row is re-based onto different signals, and three statements in the canonical doc are falsified by measurement — so this is recorded as a material change and carries a doc PR ([#1171](https://github.com/nathanjohnpayne/mergepath/pull/1171)) rather than a `no change` entry.
+
+**Changelog:** wave-0 `fiveacross` re-based from the spent first-sync/conservatism rationale onto churn + CodeRabbit-disabled posture + bootstrap residue; every row dated 2026-09-01; the "all consumers are public" claim corrected (`device-source-of-truth` went private); `fiveacross` recorded as disqualified from the canary role while CodeRabbit is off there.
+
+**Kit divergence — exhausted, and it no longer ranks anything.** Measured per the canonical § Measuring tier membership procedure against hub `e55fcbc873d15c5d14ee45822058e0df52a2fddf`, where the kit is 124 blobs (75 `100755`, 49 `100644`; up from 115 at 2026-08-20, which is the re-read-at-the-propagating-commit discipline rather than a discrepancy). All eight consumers return the identical hub-relative signature on the full `mode`+`type`+`oid` tuple: **124 byte-identical, 0 differing, 0 absent**. The consumer-to-consumer comparison — the axis a divergence-based tier actually rests on — finds **no path carrying more than one distinct tuple**. The two divergent paths recorded on 2026-08-20 (`check_coderabbit_config`, `check_workflow_parsers`; five distinct tuples between them, with `fiveacross` the sole outlier on both) are reconciled, closed by the `0e203d0` and `2e255194` waves. Clobber risk on this axis is now zero fleet-wide, so kit divergence justifies no tier and cannot pick a canary. Only path-set extras remain, the class a mirror never overwrites: `matchline` 3 consumer-only kit files, `fiveacross` 1 (`check_synthetic_uptime_parsers`). No consumer is missing a hub-shipped kit path.
+
+**Config divergence — measured for the first time as a ranking axis, and it does separate the fleet.** The canonical doc had said this axis "has never been measured for any consumer"; it has now.
+
+- **`fiveacross`** — **new and strong.** Sole consumer with CodeRabbit fully disabled since 2026-08-04, on both paired keys: `reviews.auto_review.enabled: false` in `.coderabbit.yml` *and* `coderabbit.enabled: false` in `.github/review-policy.yml` (the first stops the App reviewing, the second stops the agent waiting). Still the sole carrier of the 6 hub-only bootstrap residue files, unchanged from August and invisible to the manifest audit. Largest tree in the fleet at 1,424 files against a next-highest 753. Its `.sync-overrides.yml` survives but is now **empty** (`version: 1` only) — the `scripts/ci/` skip is gone. **Wave 0 holds, on re-based grounds.**
+- **`nathanpaynedotcom`** — still the sole carrier of `tools.eslint.enabled: false` (the #426 Astro-parser workaround), only Astro consumer, 5 `path_instructions`. **Wave 1 holds.**
+- **`overridebroadway`** — August's Next.js shadowing signal **still reproduces**: `next` + `eslint-config-next` present, both `eslint.config.js` (manifest CJS) and the `create-next-app` `eslint.config.mjs` on disk, and no `"type"` in `package.json`, so the `.js` shadows the `.mjs` under flat-config resolution and its Next rules are installed but never enforced. Manifest `facts:` still do not record Next. 5 `path_instructions`. **Wave 1 holds.**
+- **`matchline`** — annex carrier (`repo_lint_local.yml`) plus 3 consumer-only kit files; both structurally contained. 2 `path_instructions`, tied-lowest. **Wave 2 holds.** Note `fiveacross` now also carries the annex, so matchline is no longer its sole carrier.
+- **`device-source-of-truth`** — see visibility below. **Wave 3 holds.**
+- `friends-and-family-billing`, `swipewatch`, `tadlockpsychiatry` — nothing new; `exclusions:` in `.mergepath-sync.yml` is still `[]` fleet-wide, and only `fiveacross` carries a `.sync-overrides.yml` at all.
+
+**Churn (2026-08-01 → 2026-09-01, locally-authored PRs only — `mergepath-sync/` branches excluded so the propagated payload does not inflate the signal):** fiveacross 191 PRs / +136,895 −12,577; nathanpaynedotcom 135 / +36,869 −9,599; device-source-of-truth 21 / +7,601 −3,203; overridebroadway 17 / +3,175 −2,641; matchline 15 / +4,447 −2,159; friends-and-family-billing 15 / +2,033 −2,032; tadlockpsychiatry 9 / +1,325 −1,347; swipewatch 0.
+
+**Churn read.** August flagged a matchline/nathanpaynedotcom inversion to re-examine if it persisted. **It did not** — it reverted hard, nathanpaynedotcom 135 against matchline 15, which is the outcome the "don't churn it cosmetically" rule was holding the line for. `fiveacross` is again far and away the highest, and is now the *primary* basis for wave 0 rather than a secondary note. The one genuinely new churn fact is `device-source-of-truth` at rank 3, above both wave-1 repos on volume — not promoted, because its config divergence is nil and a single month of volume against zero idiosyncrasy is exactly the cosmetic churn the rule absorbs. Re-examine next month if the rank persists.
+
+**Framework / visibility — a real change, and the doc was wrong.** `device-source-of-truth` **became private during this window** (verified 2026-09-01: `visibility: private`, and anonymous API access returns 404; cross-checked under both the reviewer and author PATs). It is the fleet's only non-public consumer, and its manifest entry still records `visibility: public` — manifest drift worth a separate follow-up, not fixed here. The canonical doc's rationale paragraph asserted "All 8 consumers are **public** … it no longer distinguishes the tiers"; that sentence is now false and is corrected in #1171. The axis returns only partially: it bears on **canary readability** (the AGENTS.md canary heuristic prefers a public repo so a failure is readable without auth), not on fan-out clobber risk, so it does not move the ranking. No other stack changed; `overridebroadway` remains the unrecorded-Next.js case.
+
+**Recent propagation failures — the big one was uniform, per-consumer ones were all superseded.** No open `propagation-drift` issues (last closed #1087, 2026-08-22). The window's large failure was uniform across all eight consumers: the `63795db` wave was closed everywhere on 2026-08-29 — the documented #1153 break where the parity suite's Phase 4b probes assumed the automation was enabled — fixed at source and re-cut as `0e203d0`, which merged everywhere, followed by `2e255194`. That is the fix-at-source / `--recreate-existing` procedure working, and being uniform it does not move the relative ranking. Off-cohort per-consumer closures, all superseded by later merged re-cuts: `fiveacross` #1024 (`lint`, `deep-safety (consumer)`, `deep-safety (residue)`, `Merge clearance gate`, `Codex P1`) — the residue class, and the sharpest per-consumer signal in the window; `device-source-of-truth` #167 (`Contract Gate`, `Frontend (Smoke + Coercion)` — consumer-local CI meeting a propagated payload); `nathanpaynedotcom` #864 (`Codex P1`) and #833 (`build-and-test`); `friends-and-family-billing` #416 (`test`).
+
+**New operational constraint recorded in the doc.** § Wave audit requires the canary to keep the full advisory CodeRabbit pass (opened *without* `--coderabbit-ignore`). `fiveacross` structurally cannot supply it, so a wave canaried there would get no advisory pass at all rather than an empty-but-real one. It holds wave 0 in the *fan-out* order while being disqualified from the *canary* role — those are separately chosen, and the doc now says so.
+
+**Measurement hazard, recorded because it fails silently.** Under `zsh` an unquoted `$CONSUMERS` does not word-split, so `for c in $CONSUMERS` binds the whole list as one name, every per-consumer file read misses, and the consumer-to-consumer step prints no divergent paths — indistinguishable from a clean fleet. This bit during this review and produced a false "fleet agrees with itself" before the entry counts were checked. Iterate a literal list or read names on stdin, and confirm per-consumer entry counts are non-zero before believing a zero-divergence result. Now documented in the canonical doc alongside the `pipefail` and `.truncated` guards it sits with.
+
+**Consumer refs behind this measurement** (recorded so the result stays re-derivable): overridebroadway `b9bfe04c`, nathanpaynedotcom `029b5cef`, matchline `51c72a6d`, device-source-of-truth `a49eaa0c`, friends-and-family-billing `fe5f035b`, swipewatch `1f5b43c5`, tadlockpsychiatry `21234188`, fiveacross `8a651e8f`. Full 40-character forms are in the canonical doc.
 
 ### 2026-08 (August) — No change — order holds
 
