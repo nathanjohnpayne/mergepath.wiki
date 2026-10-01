@@ -18,14 +18,45 @@ The order is a **soft heuristic** — only shift it on a real, defensible signal
 | 0 (riskiest — re-based 2026-09-01) | `fiveacross` (single) |
 | 1 (riskiest of the steady state) | `overridebroadway` + `nathanpaynedotcom` |
 | 2 | `matchline` + `tadlockpsychiatry` |
-| 3 | `device-source-of-truth` + `friends-and-family-billing` |
+| 3 | `friends-and-family-billing` (single) |
 | 4 (safest) | `swipewatch` (single) |
 
-*Snapshot corrected 2026-09-01 (this page only, no order change): it had carried the pre-rename `gaycruisebingo` slug (renamed to `fiveacross` on 2026-08-27) and still listed `device-platform-reporting` in wave 4, though that repo was archived and dropped as a consumer on 2026-08-26. The canonical doc was already correct on both; the stale copy was here.*
+*Snapshot corrected 2026-10-01 (this page only, no order change): wave 3 still listed `device-source-of-truth`, dropped as a consumer on 2026-09-05; the canonical doc was already correct. Earlier correction, 2026-09-01: it had carried the pre-rename `gaycruisebingo` slug (renamed to `fiveacross` on 2026-08-27) and still listed `device-platform-reporting` in wave 4, though that repo was archived and dropped as a consumer on 2026-08-26. The canonical doc was already correct on both; the stale copy was here.*
 
 ---
 
 ## Review entries (newest first)
+
+### 2026-10 (October) — Order holds — fiveacross wave-0 rationale corrected (doc PR [#1557](https://github.com/nathanjohnpayne/mergepath/pull/1557))
+
+> Canonical doc re-synced by [#1557](https://github.com/nathanjohnpayne/mergepath/pull/1557): every row re-dated 2026-10-01 and the fiveacross CodeRabbit-disabled claims retired. No repo changes position.
+
+**Consumer set — the manifest wins over the task file.** `.mergepath-sync.yml` at `origin/main` lists **7** consumers: matchline, nathanpaynedotcom, overridebroadway, friends-and-family-billing, swipewatch, tadlockpsychiatry, fiveacross. The scheduled-task file's 2026-09-01 snapshot still names `device-source-of-truth` (8 repos); that repo went dormant and was dropped on 2026-09-05. The canonical doc already said 7; this page's snapshot table still listed it in wave 3 and is corrected above.
+
+**Changelog:** fiveacross#1209 re-enabled CodeRabbit on 2026-09-12 (both paired keys), so the wave-0 bot-posture signal and the "cannot supply the advisory CodeRabbit leg" constraint are spent; wave 0 now holds on churn + residue alone. All five rows re-dated 2026-10-01.
+
+**Churn (2026-09-01 → 2026-10-01, locally-authored PRs only).** Paged GraphQL, coverage verified (oldest fetched PR predates the window on every repo; fiveacross needed 25-per-page after a 502 at 100). Excluded `mergepath-sync/*` **and** the `codex/deliver-1192-*` branches: that hub-payload delivery shipped ~+10,468 lines to six consumers on a non-sync branch and would otherwise inflate every quiet repo by an order of magnitude. fiveacross 154 PRs / +144,960 −15,407; nathanpaynedotcom 107 / +26,143 −5,671; matchline 40 / +19,691 −3,106; overridebroadway 29 / +4,547 −2,540; friends-and-family-billing 23 / +3,592 −1,482; tadlockpsychiatry 14 / +2,544 −1,874; swipewatch 6 / +3,585 −184.
+
+**Churn read.** fiveacross remains far ahead and is now one of only two wave-0 legs. The new fact is **matchline at rank 3** (15 → 40 PRs), above both overridebroadway and every lower tier. Not promoted: its config divergence is unchanged (annex + consumer-only kit files, both contained), and one month of volume against no new idiosyncrasy is the cosmetic churn the rule absorbs. Re-examine next month if it persists — same treatment `device-source-of-truth` got in September.
+
+**Config divergence.**
+
+- **`fiveacross`** — CodeRabbit **re-enabled** 2026-09-12 by fiveacross#1209 (`reviews.auto_review.enabled: true`, `coderabbit.enabled: true`). It also now runs `phase_4b_automation.enabled: true` with a waived round cap, as does nathanpaynedotcom; neither bears on fan-out risk. Residue unchanged: against hub `7f63f98` (554 tracked paths) it holds 456 vs 355–368 elsewhere, and is sole carrier of **90** (same as September). Tree 1,605 files vs next-highest 824. **Wave 0 holds, on churn + residue.**
+- **`nathanpaynedotcom`** — `tools.eslint.enabled: false` (#426) still present, sole carrier; only Astro consumer. **Wave 1 holds.**
+- **`overridebroadway`** — Next.js shadowing still reproduces: `.mjs` + `.js` both present, no `"type"`, and its `eslint.local.config.js` (unchanged since 2026-08-04) registers `@next/next` but enables none of its rules. Manifest `facts:` still omit Next. **Wave 1 holds.**
+- `matchline`, `tadlockpsychiatry`, `friends-and-family-billing`, `swipewatch` — no new overrides. Window edits to `.github/review-policy.yml` were the fleet-uniform "enable current-head external review gate" change; swipewatch's only `.coderabbit.yml` edit retargeted a `path_instructions` path (`app.js` → `public/app.js`). `exclusions:` still `[]` fleet-wide; manifest `facts:` unchanged.
+
+**Kit divergence — still not a ranking axis.** Hub kit is 126 paths at `7f63f98`. Consumer-to-consumer, only wave-lag cohorts differ: nathanpaynedotcom is **ahead** of the fleet (it merged the `eb178a1` sync, 120/126 hub-identical, and is the sole carrier of 6 newer hub paths for that reason — not residue); swipewatch + fiveacross share an intermediate tuple on `check_codex_scripts` and `repo-lint-dependencies.json`; the other four sit at the `a6440f9` revision (109 identical, 16 differing, 1 absent). No local adaptations. Consumer-only extras: matchline 4, fiveacross 1 (`check_synthetic_uptime_parsers`).
+
+**Recent propagation failures — uniform, and the fleet is stalled.** Open drift issue #1203 (opened 2026-09-07, refreshed 2026-09-28) shows the same 53–54 drifted / 4–6 missing paths on **every** consumer: the last fleet-wide wave merged was `a6440f9`. The swipewatch canary was re-cut 11 times between 2026-09-25 and 2026-09-26 (#121–#131), each closed as superseded after Codex P1 findings were fixed at the canonical source (e.g. mergepath#1388, #1425, #1428); #131 at `5ee9434` is still open with failing `Merge clearance gate` / `Codex P1 unresolved threads`. That is fix-at-source working on a uniform payload — it does not move the relative ranking, but the stall is worth an operator look. Other closed sync PRs in the window (nathanpaynedotcom #982, fiveacross #1108/#1109) were superseded by merged re-cuts.
+
+**Tooling defect observed (not fixed here).** #1203's "Per-consumer summary" block misattributes counts: each consumer line reads `in sync 0, drifted 0, missing 0`, with the real counts appended to the following `[sync-to-downstream] cloning …` log line instead. The summary parser is splitting on the wrong line.
+
+**Framework / visibility.** All 7 consumers public; no stack changes. Visibility does not distinguish any tier.
+
+**Measurement hazard, recurred.** Under zsh, an unquoted `?recursive=1` in a `gh api` path is a glob and errors with "no matches found", leaving empty tree files that a later sole-carrier count reads as `0` everywhere — a false clean fleet. Run the measurement under `bash` (or quote the path) and check per-consumer file counts are non-zero first.
+
+**Consumer refs behind this measurement:** matchline `5cd69bd8`, nathanpaynedotcom `1804e41e`, overridebroadway `5027b8af`, friends-and-family-billing `9345c5f2`, swipewatch `898836bf`, tadlockpsychiatry `5eceb92d`, fiveacross `49cea83f`; hub `7f63f98a`.
 
 ### 2026-09 (September) — Order holds — table rationales materially re-based (doc PR #1171, merged)
 
