@@ -27,9 +27,9 @@ The order is a **soft heuristic** — only shift it on a real, defensible signal
 
 ## Review entries (newest first)
 
-### 2026-10 (October) — Order holds — fiveacross wave-0 rationale corrected (doc PR [#1557](https://github.com/nathanjohnpayne/mergepath/pull/1557))
+### 2026-10 (October) — Order holds — fiveacross wave-0 rationale corrected (doc PR #1557, merged)
 
-> Canonical doc re-synced by [#1557](https://github.com/nathanjohnpayne/mergepath/pull/1557): every row re-dated 2026-10-01 and the fiveacross CodeRabbit-disabled claims retired. No repo changes position.
+> Canonical doc re-synced by [#1557](https://github.com/nathanjohnpayne/mergepath/pull/1557), merged 2026-10-01 as `5d8e395`: every row re-dated 2026-10-01 and the fiveacross CodeRabbit-disabled claims retired. No repo changes position. Ten Codex rounds; the late rounds all targeted a canary-leg procedure added during review, which was then cut back to the measured fact. Observed evidence that CodeRabbit is actually reviewing fiveacross again: 20 of its 40 most recent PRs carry a `coderabbitai` review, the newest on 2026-09-30.
 
 **Consumer set — the manifest wins over the task file.** `.mergepath-sync.yml` at `origin/main` lists **7** consumers: matchline, nathanpaynedotcom, overridebroadway, friends-and-family-billing, swipewatch, tadlockpsychiatry, fiveacross. The scheduled-task file's 2026-09-01 snapshot still names `device-source-of-truth` (8 repos); that repo went dormant and was dropped on 2026-09-05. The canonical doc already said 7; this page's snapshot table still listed it in wave 3 and is corrected above.
 
