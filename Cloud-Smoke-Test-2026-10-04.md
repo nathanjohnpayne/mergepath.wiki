@@ -76,7 +76,7 @@ There were no transient failures, and neither the proxy's identity nor any PAT h
 | 3 | Delete the leftover `cloud-smoke-test/second-branch` branch; decide whether the probe should measure multi-branch push; update the doc | local |
 | 4 | Have `cloud-setup.sh` (or the environment setup script) install pinned mikefarah `yq`; make the suite fail or skip clearly on the wrong flavor | local, then claude.ai settings |
 | 5 | Add the `SessionStart` entry to each consumer's `.claude/settings.json` | local (or cloud once 1 is fixed) |
-| 6 | Set commit identity through the environment (`GIT_AUTHOR_*`/`GIT_COMMITTER_*` or the setup script), never in repo-local config; document it | claude.ai settings, plus a local doc change |
+| 6 | Set commit identity through the environment (`GIT_AUTHOR_*` only; leave the committer as `noreply@anthropic.com` so commits stay signed), never in repo-local config; document it | claude.ai settings, plus a local doc change |
 | 7 | Fix both messages | local |
 
 ## Appendix: evidence
